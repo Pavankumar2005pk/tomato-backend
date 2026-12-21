@@ -1,0 +1,14 @@
+{
+  "orders_requested": 300,
+  "riders": 100,
+  "ready": 300,
+  "assigned": 300,
+  "delivered": 300,
+  "max_observed_rider_load": 2,
+  "elapsed_seconds": 34.52,
+  "errors": [],
+  "error_count": 0,
+  "assignment_latency_p50_s": 1.65,
+  "assignment_latency_p95_s": 4.009,
+  "assignment_latency_max_s": 7.419
+}

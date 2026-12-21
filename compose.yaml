@@ -1,18 +1,14 @@
 services:
   api:
     build: .
-    ports:
-      - "8000:8000"
-    env_file: .env
+    ports: ["8000:8000"]
     environment:
-      DATABASE_PATH: /data/tomato.db
-    volumes:
-      - tomato-data:/data
+      ENABLE_EVAL: "true"
+      PAYMENT_WEBHOOK_SECRET: whsec_aiopen_r2_test
+      JWT_SECRET: ${JWT_SECRET}
+      PRODUCTION: "true"
+      DATABASE_PATH: /data/tomato.journal
+    volumes: ["tomato-data:/data"]
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz')"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
 volumes:
   tomato-data:

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: tomato-dispatch
+    name: tomato-dispatch-java
     runtime: docker
     plan: starter
     healthCheckPath: /healthz
@@ -15,7 +15,7 @@ services:
       - key: PAYMENT_WEBHOOK_SECRET
         value: whsec_aiopen_r2_test
       - key: DATABASE_PATH
-        value: /var/data/tomato.db
+        value: /var/data/tomato.journal
     disk:
       name: delivery-data
       mountPath: /var/data

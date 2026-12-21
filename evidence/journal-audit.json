@@ -1,0 +1,8 @@
+{
+  "orders": 300,
+  "delivered": 300,
+  "accepted_offers": 300,
+  "duplicate_accepted_order_ids": 0,
+  "remaining_jobs": 0,
+  "scope": "Local Java 21 HTTP simulator and journal audit; synthetic deliveries, not hosted benchmark."
+}

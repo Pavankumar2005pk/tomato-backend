@@ -1,8 +1,11 @@
-FROM python:3.12-slim
+FROM eclipse-temurin:21-jdk AS build
+WORKDIR /src
+COPY src src
+COPY build.sh .
+RUN sh build.sh
+FROM eclipse-temurin:21-jre
 WORKDIR /app
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DATABASE_PATH=/data/tomato.db
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt && mkdir /data
-COPY tomato tomato
+COPY --from=build /src/build/classes /app/classes
+ENV PORT=8000 DATABASE_PATH=/data/tomato.journal
 EXPOSE 8000
-CMD ["sh","-c","exec uvicorn tomato.api:app --host 0.0.0.0 --port ${PORT:-8000}"]
+ENTRYPOINT ["java","-cp","/app/classes","tomato.Main"]

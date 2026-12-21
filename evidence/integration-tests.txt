@@ -1,0 +1,13 @@
+test_capacity_and_accept_races (test_api.Integration.test_capacity_and_accept_races) ... ok
+test_contract_auth_validation (test_api.Integration.test_contract_auth_validation) ... ok
+test_idempotency_parallel (test_api.Integration.test_idempotency_parallel) ... ok
+test_nearest_and_late_offer (test_api.Integration.test_nearest_and_late_offer) ... ok
+test_payment_and_state (test_api.Integration.test_payment_and_state) ... ok
+test_restart_queue_and_idempotency (test_api.Integration.test_restart_queue_and_idempotency) ... ok
+test_silent_rider_is_offline (test_api.Integration.test_silent_rider_is_offline) ... ok
+test_sse_eta_support (test_api.Integration.test_sse_eta_support) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 13.554s
+
+OK
