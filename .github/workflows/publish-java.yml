@@ -1,0 +1,37 @@
+name: Import verified Java source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and import source
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import hashlib, pathlib, subprocess, zipfile
+          archive = pathlib.Path("tomato-java-fullstack.zip")
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == "4117a1884dd19ad4e92c2a1c2ded3c2c07106d7f1e4cff58d6d87adc8929605b"
+          with zipfile.ZipFile(archive) as bundle:
+              for entry in bundle.infolist():
+                  if entry.is_dir():
+                      continue
+                  path = pathlib.PurePosixPath(entry.filename)
+                  assert path.parts[0] == "tomato-java" and ".." not in path.parts
+                  rel = pathlib.Path(*path.parts[1:])
+                  # A workflow is added through the normal GitHub UI separately.
+                  if rel.parts[0] == ".github":
+                      continue
+                  rel.parent.mkdir(parents=True, exist_ok=True)
+                  rel.write_bytes(bundle.read(entry))
+                  subprocess.run(["git", "add", "--", str(rel)], check=True)
+          PYCODE
+          git rm --ignore-unmatch -- requirements.txt tomato/__init__.py tomato-java-fullstack.zip
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish verified Java full-stack dispatch source"
+          git push origin HEAD:main
